@@ -1,0 +1,117 @@
+.layout-pro-wrapper {
+  width: 100vw;
+  height: 100vh;
+  background-image: url(https://gw.alicdn.com/imgextra/i1/O1CN01olVFrr29lyaiFIH2z_!!6000000008109-2-tps-3842-2162.png);
+  background-size: 100% 100%;
+
+  .ant-layout {
+    background: transparent;
+  }
+
+  .layout-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    line-height: 72px;
+    background-color: transparent;
+    color: rgba(37, 40, 49, 0.85);
+    font-size: 16px;
+    padding: 0 24px;
+
+
+
+    .header-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      &>img {
+        height: 38px;
+      }
+
+      &>div {
+        font-size: 17px;
+      }
+    }
+
+    .header-center {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      overflow: auto;
+      margin: 0 50px;
+    }
+
+    .header-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+
+      .sub-nav {
+        margin-right: 34px;
+
+        span {
+          cursor: pointer;
+        }
+
+      }
+
+      .divider {
+        display: inline-block;
+        width: 1px;
+        height: 1em;
+        background-color: rgba(37, 40, 49, 0.85);
+        margin: 0 15px;
+        vertical-align: text-bottom;
+      }
+
+    }
+  }
+
+  .ant-layout-sider {
+    background: transparent;
+
+    .sider-box {
+      position: relative;
+      height: calc(100% - 40px);
+      width: 100%;
+
+      .sider-menu {
+        height: 100%;
+        overflow: auto;
+        border-right: 0 !important;
+        background-color: transparent;
+
+
+      }
+
+    }
+
+    .trigger-box {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      margin-left: 25px;
+    }
+  }
+
+
+
+
+  .content-box {
+    overflow: auto;
+
+    &.has-side {
+      padding-right: 24px;
+    }
+
+    &.no-side {
+      padding: 0;
+    }
+  }
+}

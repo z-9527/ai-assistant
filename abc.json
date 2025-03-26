@@ -1,0 +1,11 @@
+{
+  "name": "ai-assistant",
+  "type": "vite",
+  "templateType": "pc",
+  "assets": {
+    "type": "builder",
+    "builder": {
+      "name": "@ali/builder-vite-nes"
+    }
+  }
+}
