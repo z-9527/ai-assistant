@@ -5,7 +5,7 @@ import { autoRouter, mockServer } from "@ali/vite-framework";
 import pxtorem from "postcss-pxtorem";
 import { visualizer } from "rollup-plugin-visualizer";
 
-const target = "http://test.com/";
+const target = "https://taobao.yuntrial.com";
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -26,6 +26,11 @@ export default defineConfig({
     host: true,
     proxy: {
       "/api": {
+        target: target,
+        changeOrigin: true,
+        secure: false,
+      },
+      "/gmeta": {
         target: target,
         changeOrigin: true,
         secure: false,
