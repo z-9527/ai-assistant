@@ -37,10 +37,10 @@ export default function InputBox(props: InputBoxProps) {
     >
       {showTopBtn ? (
         <div className="opera-buttons">
-          <Button type="default" icon={<Iconfont type="icon-shezhibeifen" />}>
+          <Button type="default" icon={<Iconfont type="icon-rengongfuwu" />}>
             人工服务
           </Button>
-          <Button type="default" icon={<Iconfont type="icon-shezhibeifen" />}>
+          <Button type="default" icon={<Iconfont type="icon-jieshuduihua" />}>
             结束对话
           </Button>
         </div>
@@ -61,16 +61,21 @@ export default function InputBox(props: InputBoxProps) {
               onClick={() => setIsDeep(!isDeep)}
             >
               <Iconfont
-                type="icon-shezhibeifen"
+                type="icon-shendusikao"
                 style={{ marginRight: 4 }}
               ></Iconfont>
               深度思考
             </span>
-            <Iconfont
-              type="icon-xiangyoujiantou"
-              style={{ cursor: "pointer" }}
+            <img
+              src={
+                input
+                  ? "https://img.alicdn.com/imgextra/i3/O1CN01JT4Wmt1GtUN1K6ych_!!6000000000680-2-tps-45-44.png"
+                  : "https://img.alicdn.com/imgextra/i3/O1CN01qTrIGe24smXywcLXb_!!6000000007447-2-tps-44-44.png"
+              }
+              alt=""
+              style={{ cursor: "pointer", width: "24px" }}
               onClick={handleSubmit}
-            ></Iconfont>
+            />
           </div>
         </div>
       </div>

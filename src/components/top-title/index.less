@@ -12,3 +12,128 @@
     }
   }
 }
+
+.popup {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* 更顺滑的缓动函数 */
+
+  &.show {
+    height: 100vh;
+
+    /* 内容容器动画 */
+    .popup-content-wrapper {
+      transform: translateY(0);
+    }
+
+    /* 遮罩淡入 */
+    .mask {
+      opacity: 1;
+    }
+  }
+
+  .mask {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(25, 35, 60, 0.45);
+    opacity: 0;
+    /* 默认透明 */
+    transition: opacity 0.2s;
+    /* 遮罩单独动画 */
+  }
+
+  .popup-content-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #FFFFFF;
+    border-radius: 16px 16px 0 0;
+    width: 100%;
+    height: 70%;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    /* 初始位置在屏幕下方 */
+    transform: translateY(100%);
+    /* 独立动画（与高度变化分离） */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    .popup-content-title {
+      width: 100%;
+      padding: 20px 20px 0;
+      height: 65px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #FFFFFF;
+
+      span {
+        color: #19233C;
+      }
+
+      .anticon {
+        width: 16px;
+        color: #19233C;
+      }
+    }
+
+    .popup-content {
+      padding-top: 45px;
+      overflow-y: scroll;
+      height: calc(100% - 65px);
+
+      .popup-message-list {
+        margin-top: 25px;
+
+        .li {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 14px;
+          color: #19233C;
+          margin-bottom: 14px;
+
+          .title {
+            flex-grow: 1;
+            margin-right: 20px;
+          }
+
+          .time {
+            color: rgba(25, 35, 60, 0.55);
+            flex-shrink: 0;
+          }
+        }
+      }
+
+      .empty-history {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 142px;
+          margin-top: 80px;
+        }
+
+        >div {
+          margin-top: 60px;
+        }
+      }
+    }
+  }
+}

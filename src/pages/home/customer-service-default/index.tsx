@@ -11,12 +11,12 @@ export default function CustomerService() {
   const items: PromptsProps["items"] = [
     {
       key: "6",
-      description: "How to rest effectively after long hours of work?",
+      description: "入驻有什么门槛？",
       disabled: false,
     },
     {
       key: "7",
-      description: "What are the secrets to maintaining a positive mindset?",
+      description: "税务异常是什么原因？",
       disabled: false,
     },
     {
