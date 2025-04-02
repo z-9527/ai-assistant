@@ -5,7 +5,7 @@ import { autoRouter, mockServer } from "@ali/vite-framework";
 import pxtorem from "postcss-pxtorem";
 import { visualizer } from "rollup-plugin-visualizer";
 
-const target = "https://taobao.yuntrial.com";
+const target = "https://tbxz.lipari.default.dev.gdapi.net/";
 
 // https://vitejs.dev/config/
 export default defineConfig({

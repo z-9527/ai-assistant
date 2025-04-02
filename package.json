@@ -64,5 +64,6 @@
     "rollup-plugin-visualizer": "^5.9.2",
     "typescript": "^4.9.3",
     "vite": "^4.1.0"
-  }
+  },
+  "repository": "https://codeup.aliyun.com/65b74c2803223b30011c9e1a/new-economy/ai-assistant.git"
 }

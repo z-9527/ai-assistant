@@ -1,11 +1,9 @@
-import Iconfont from "@/components/icon-font";
-import { Input } from "antd";
 import "./index.less";
 import { useEffect, useState } from "react";
+import InputBox from "@/components/input-box";
+import MessageView from "@/components/message-view";
 
 export default function CustomerService() {
-  const { TextArea } = Input;
-  const [isDeep, setIsDeep] = useState(false);
   const handleMsg = (event: any) => {
     // 必须验证消息来源！！！
     if (event.origin !== "http://localhost:3333") return;
@@ -30,24 +28,8 @@ export default function CustomerService() {
   };
   return (
     <div className="customer-service">
-      <div className="input-wrapper">
-        <div className="input-content">
-          <TextArea placeholder="向云晤小犀发消息~" autoSize />
-          <div className="input-send">
-            <span className={isDeep ? "btn active" : "btn"}>
-              <Iconfont
-                type="icon-shezhibeifen"
-                style={{ marginRight: 4 }}
-              ></Iconfont>
-              深度思考
-            </span>
-            <Iconfont
-              type="icon-xiangyoujiantou"
-              style={{ cursor: "pointer" }}
-            ></Iconfont>
-          </div>
-        </div>
-      </div>
+      <MessageView />
+      <InputBox />
     </div>
   );
 }
