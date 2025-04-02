@@ -8,10 +8,11 @@ import "./index.less";
 interface InputBoxProps {
   className?: string;
   style?: React.CSSProperties;
+  showTopBtn?: boolean;
 }
 
 export default function InputBox(props: InputBoxProps) {
-  const { className, style } = props;
+  const { className, style, showTopBtn = true } = props;
 
   const { TextArea } = Input;
   const [isDeep, setIsDeep] = useState(false);
@@ -34,14 +35,18 @@ export default function InputBox(props: InputBoxProps) {
       className={classnames("input-box-wrapper", className)}
       style={style}
     >
-      <div className="opera-buttons">
-        <Button type="default" icon={<Iconfont type="icon-shezhibeifen" />}>
-          人工服务
-        </Button>
-        <Button type="default" icon={<Iconfont type="icon-shezhibeifen" />}>
-          结束对话
-        </Button>
-      </div>
+      {showTopBtn ? (
+        <div className="opera-buttons">
+          <Button type="default" icon={<Iconfont type="icon-shezhibeifen" />}>
+            人工服务
+          </Button>
+          <Button type="default" icon={<Iconfont type="icon-shezhibeifen" />}>
+            结束对话
+          </Button>
+        </div>
+      ) : (
+        ""
+      )}
       <div className="input-wrapper">
         <div className="input-content">
           <TextArea

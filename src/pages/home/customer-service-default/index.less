@@ -7,19 +7,36 @@
   background: url(https://img.alicdn.com/imgextra/i3/O1CN01DgN9xe1wzdY6sWfT8_!!6000000006379-2-tps-720-1074.png) no-repeat top center;
   background-size: contain;
 
-  .top-title {
-    font-size: 16px;
-    padding-top: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+  .default-prompts {
+    padding: 8px 28px;
+    border-radius: 15px 15px 0 0;
 
-    .opera-button {
-      .anticon {
-        margin-right: 24px;
-        color: rgba(25, 35, 60, 0.65);
-      }
+    .ant-prompts-item {
+      gap: 16px;
+      padding-block: 18px;
+      padding-inline: 26px;
     }
   }
 
+  .ai-icon {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 108px;
+      height: auto;
+    }
+
+    >div {
+      font-family: PingFangSC;
+      font-weight: 500;
+      font-size: 24px;
+      color: #19233C;
+      margin-top: 12px;
+      margin-bottom: 38px;
+    }
+  }
 }
