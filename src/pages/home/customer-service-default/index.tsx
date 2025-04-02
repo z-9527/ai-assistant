@@ -1,5 +1,7 @@
 import "./index.less";
 import { useEffect, useState } from "react";
+import { Tooltip } from "antd";
+import Iconfont from "@/components/icon-font";
 import InputBox from "@/components/input-box";
 import MessageView from "@/components/message-view";
 
@@ -27,7 +29,16 @@ export default function CustomerService() {
     );
   };
   return (
-    <div className="customer-service">
+    <div className="customer-service-default">
+      <div className="top-title">
+        <div className="opera-button">
+          <Iconfont type="icon-kaiqixinduihua" />
+          <Tooltip title="历史记录">
+            <Iconfont type="icon-lishijilu1" />
+          </Tooltip>
+          <Iconfont type="icon-quxiao2" />
+        </div>
+      </div>
       <MessageView />
       <InputBox />
     </div>
