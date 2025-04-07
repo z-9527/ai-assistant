@@ -33,7 +33,7 @@ export default function MessageView(props: MessageViewProps) {
     >
       {messages.map((message: any, i: number) => (
         <div key={message.id}>
-          {message.parts.map((part: any, index: number) => {
+          {message.parts.map((part: any) => {
             switch (part.type) {
               case "text":
                 return i % 2 === 0 ? (
