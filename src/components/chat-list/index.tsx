@@ -35,6 +35,23 @@ export default function ChatList(props: ChatListProps) {
     });
   }, [connectLoading, createLoading, list]);
 
+  function sendChat() {
+    if (loading) {
+      return;
+    }
+    setList((pre) =>
+      pre.concat([
+        { type: "human", content: query },
+        {
+          type: "ai",
+          isCreate: true,
+          query,
+        },
+      ])
+    );
+    setQuery("");
+  }
+
   return (
     <div className={classnames("chat-list-wrapper", className)} style={style}>
       <div className="list-content" ref={listRef}>
@@ -69,22 +86,7 @@ export default function ChatList(props: ChatListProps) {
               停止生成
             </button>
           ) : (
-            <button
-              disabled={!query}
-              onClick={() => {
-                setList((pre) =>
-                  pre.concat([
-                    { type: "human", content: query },
-                    {
-                      type: "ai",
-                      isCreate: true,
-                      query,
-                    },
-                  ])
-                );
-                setQuery("");
-              }}
-            >
+            <button disabled={!query} onClick={sendChat}>
               请求
             </button>
           )}

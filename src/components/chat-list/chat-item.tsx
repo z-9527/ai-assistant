@@ -96,7 +96,7 @@ function ChatItem(props: ChatItemProps) {
   return (
     <div className="ai-item">
       {isCreate && connectLoading && status !== "done" && "loading"}
-      <ReactMarkdown>{content}</ReactMarkdown>
+      <ReactMarkdown rehypePlugins={[rehypeRaw]}>{content}</ReactMarkdown>
     </div>
   );
 }
