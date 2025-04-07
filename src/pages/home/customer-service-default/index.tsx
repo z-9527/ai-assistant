@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Prompts } from "@ant-design/x";
 import { useNavigate } from "react-router-dom";
 import type { PromptsProps } from "@ant-design/x";
+import { useChat } from "@ai-sdk/react";
 import InputBox from "@/components/input-box";
 import TopTitle from "@/components/top-title";
 
@@ -33,6 +34,19 @@ export default function CustomerService() {
       },
     });
   };
+  const { messages, input, handleInputChange, handleSubmit, append } = useChat({
+    api: "/api/assistant/stream/e4513015-44db-402c-9601-1175fa616ab0",
+    experimental_prepareRequestBody: (options) => {
+      console.log(options);
+      // 只取最后一条消息
+      const latestMessage = options.messages.slice(-1)[0];
+      return {
+        id: options.id,
+        messages: [latestMessage], // 仍保持 messages 数组格式
+      };
+    },
+  });
+
   const handleMsg = (event: any) => {
     // 必须验证消息来源！！！
     if (event.origin !== "http://localhost:3333") return;
@@ -72,7 +86,13 @@ export default function CustomerService() {
         vertical
         onItemClick={(e) => promptClick(e)}
       />
-      <InputBox showTopBtn={false} />
+      <InputBox
+        showTopBtn={false}
+        input={input}
+        messages={messages}
+        handleInputChange={handleInputChange}
+        handleSubmit={handleSubmit}
+      />
     </div>
   );
 }
